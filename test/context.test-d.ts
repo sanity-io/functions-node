@@ -1,5 +1,5 @@
 import {describe, expectTypeOf, test} from 'vitest'
-import type {FunctionContext, InvokedBy, ResourcesApi} from '../src/index.js'
+import type {FunctionContext, InvokedBy, ResourcesApi, ScheduledFunctionContext} from '../src/index.js'
 
 const base = {
   eventResourceId: 'abc123.xyz789',
@@ -33,5 +33,26 @@ describe('FunctionContext.invokedBy', () => {
     const missing: FunctionContext = {...base, invokedBy: {}}
     void bad
     void missing
+  })
+})
+
+describe('ScheduledFunctionContext.invokedBy', () => {
+  const scheduled = {
+    resources: {} as ResourcesApi,
+  } satisfies ScheduledFunctionContext
+
+  test('is never populated', () => {
+    expectTypeOf<ScheduledFunctionContext['invokedBy']>().toEqualTypeOf<undefined>()
+  })
+
+  test('context is valid without invokedBy', () => {
+    const ctx: ScheduledFunctionContext = scheduled
+    expectTypeOf(ctx.invokedBy).toEqualTypeOf<undefined>()
+  })
+
+  test('rejects any invokedBy value', () => {
+    // @ts-expect-error invokedBy cannot be set on a scheduled context
+    const bad: ScheduledFunctionContext = {...scheduled, invokedBy: {userId: 'u1'}}
+    void bad
   })
 })

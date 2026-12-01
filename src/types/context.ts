@@ -83,6 +83,8 @@ export interface ScheduledFunctionContext {
   }
   /** Resource interface that allows access to Blueprint Resources */
   resources: ResourcesApi
+  /** Invoker is never populated for scheduled functions */
+  invokedBy?: never
 }
 
 /**
