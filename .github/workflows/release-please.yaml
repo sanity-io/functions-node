@@ -19,7 +19,7 @@ permissions:
 jobs:
   release-please:
     permissions:
-      id-token: write # to enable use of OIDC for npm provenance
+      id-token: write # npm trusted publishing (OIDC)
       # permissions for pushing commits and opening PRs are handled by the `generate-token` step
     runs-on: ubuntu-latest
     steps:
@@ -43,14 +43,11 @@ jobs:
         with:
           cache: npm
           node-version: lts/*
-          registry-url: 'https://registry.npmjs.org'
       - run: npm ci --ignore-scripts
         if: ${{ steps.release.outputs.release_created || github.event.inputs.publish == 'true' }}
       #- run: npm audit signatures
       #  if: ${{ steps.release.outputs.release_created || github.event.inputs.publish == 'true' }}
       # Release Please has already incremented versions and published tags, so we just
       # need to publish the new version to npm here
-      - run: npm publish --provenance
+      - run: npm publish
         if: ${{ steps.release.outputs.release_created || github.event.inputs.publish == 'true' }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
