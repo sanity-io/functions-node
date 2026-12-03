@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.1](https://github.com/sanity-io/functions-node/compare/v1.12.0...v1.12.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** publish to npm with trusted publishing ([#100](https://github.com/sanity-io/functions-node/issues/100)) ([5be7a89](https://github.com/sanity-io/functions-node/commit/5be7a89a0aad644ca9cce93a054a8ad09e66c29b))
+
 ## [1.12.0](https://github.com/sanity-io/functions-node/compare/v1.11.1...v1.12.0) (2026-12-01)
 
 
