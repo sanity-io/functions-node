@@ -10,6 +10,8 @@ import {
   type GenericContext,
   type PubSubEventHandler,
   pubSubEventHandler,
+  type QueueEventHandler,
+  queueEventHandler,
   type ResourcesApi,
   type ScheduledEventHandler,
   type ScheduledFunctionContext,
@@ -105,6 +107,38 @@ describe('documentEventHandler', () => {
     })
 
     unknownHandler({context: documentContext, event: documentEvent})
+  })
+})
+
+describe('queueEventHandler', () => {
+  test('has correct type signature', () => {
+    expectTypeOf(queueEventHandler).toBeFunction()
+    expectTypeOf(queueEventHandler).parameter(0).toExtend<QueueEventHandler>()
+    expectTypeOf(queueEventHandler).returns.toExtend<QueueEventHandler>()
+
+    // @ts-expect-error should be a function
+    assertType(queueEventHandler('foo'))
+  })
+
+  test('handler envelope has correct types', () => {
+    const handler = queueEventHandler((envelope) => {
+      expectTypeOf(envelope.context).toEqualTypeOf<FunctionContext>()
+      expectTypeOf(envelope.event).toEqualTypeOf<DocumentEvent>()
+      expect(envelope.context).toEqual(documentContext)
+      expect(envelope.event).toEqual(documentEvent)
+      expectTypeOf(envelope.event.data).toBeAny()
+    })
+
+    handler({context: documentContext, event: documentEvent})
+  })
+
+  test('can pass data type as generic', () => {
+    const handler = queueEventHandler<{foo: string}>((envelope) => {
+      expectTypeOf(envelope.event.data).toEqualTypeOf<{foo: string}>()
+      expect(envelope.event.data.foo).toBe('bar')
+    })
+
+    handler({context: documentContext, event: {data: {foo: 'bar'}}})
   })
 })
 

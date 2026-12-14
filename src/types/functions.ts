@@ -32,6 +32,11 @@ export interface SyncTagInvalidateEvent {
 export type DocumentEventHandler<IData = any> = (envelope: {context: FunctionContext; event: DocumentEvent<IData>}) => void | Promise<void>
 
 /**
+ * A function handler for a queue function.
+ */
+export type QueueEventHandler<IData = any> = DocumentEventHandler<IData>
+
+/**
  * A function handler for a schedule event.
  */
 export type ScheduledEventHandler = (envelope: {context: ScheduledFunctionContext}) => void | Promise<void>
