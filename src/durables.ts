@@ -4,7 +4,6 @@ import {parseDuration} from './utils.js'
 /**
  * Error type indicating an unrecoverable error in a durable function.
  * Used to abort any remaining retry behavior in a durable step operation.
- * @beta Durable functions are an experimental feature and may change in the future.
  * @example
  * ```ts
  * const handler = durableEventHandler(async ({step}) => {
@@ -95,7 +94,6 @@ const validateConfig = (config: unknown) => {
 
 /**
  * Durables creation function that can be called with or without a config object.
- * @beta Durables are an experimental feature and may change in the future.
  * @param  handler
  * @returns The handler function, unmodified.
  */
@@ -103,7 +101,6 @@ export function durableEventHandler(handler: DurableHandler): DurableHandler & {
 
 /**
  * Durables creation function that can be called with or without a config object.
- * @beta Durables are an experimental feature and may change in the future.
  * @param config
  * @param handler
  * @returns  The handler function, unmodified and the provided config object.
@@ -115,7 +112,6 @@ export function durableEventHandler<TConfig extends {name: string; durableTimeou
 
 /**
  * Durables creation function that can be called with or without a config object.
- * @beta Durable functions are an experimental feature and may change in the future.
  * @public
  * @param configOrHandler
  * @param maybeHandler
@@ -139,7 +135,6 @@ export function durableEventHandler<TConfig extends {name: string; durableTimeou
 }
 
 /**
- * @beta Durable functions are an experimental feature and may change in the future.
  * @public
  */
 export const durable = {durableEventHandler}
