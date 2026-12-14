@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.0](https://github.com/sanity-io/functions-node/compare/v1.12.1...v1.13.0) (2026-12-14)
+
+
+### Features
+
+* add `queueEventHandler` ([#104](https://github.com/sanity-io/functions-node/issues/104)) ([98b19e6](https://github.com/sanity-io/functions-node/commit/98b19e691b8df655b13b01f5522495fd15c9b092))
+
 ## [1.12.1](https://github.com/sanity-io/functions-node/compare/v1.12.0...v1.12.1) (2026-12-03)
 
 
