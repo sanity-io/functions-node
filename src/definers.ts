@@ -1,4 +1,10 @@
-import type {DocumentEventHandler, PubSubEventHandler, ScheduledEventHandler, SyncTagInvalidateEventHandler} from './types/functions.js'
+import type {
+  DocumentEventHandler,
+  PubSubEventHandler,
+  QueueEventHandler,
+  ScheduledEventHandler,
+  SyncTagInvalidateEventHandler,
+} from './types/functions.js'
 
 /**
  * Defines a "document event" function handler.
@@ -49,6 +55,18 @@ export function syncTagInvalidateEventHandler(handler: SyncTagInvalidateEventHan
 export function pubSubEventHandler<IData = any, IResult = void>(
   handler: PubSubEventHandler<IData, IResult>,
 ): PubSubEventHandler<IData, IResult> {
+  if (typeof handler !== 'function') throw new TypeError('`handler` must be a function')
+  return handler
+}
+
+/**
+ * Defines a "queue event" function handler.
+ * Returns the handler function as-is, only providing the types and doing basic validation.
+ *
+ * @param handler - The handler function to use.
+ * @returns The handler function, unmodified.
+ */
+export function queueEventHandler<IData = any>(handler: QueueEventHandler<IData>): QueueEventHandler<IData> {
   if (typeof handler !== 'function') throw new TypeError('`handler` must be a function')
   return handler
 }

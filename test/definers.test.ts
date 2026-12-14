@@ -6,6 +6,8 @@ import {
   eventHandler,
   type PubSubEventHandler,
   pubSubEventHandler,
+  type QueueEventHandler,
+  queueEventHandler,
   type ScheduledEventHandler,
   type SyncTagInvalidateEventHandler,
   scheduledEventHandler,
@@ -26,6 +28,24 @@ describe('documentEventHandler', () => {
     expect(() => {
       // @ts-expect-error Intentionally wrong type
       documentEventHandler('foo')
+    }).toThrowErrorMatchingInlineSnapshot(`[TypeError: \`handler\` must be a function]`)
+  })
+})
+
+describe('queueEventHandler', () => {
+  test('passes through handler function verbatim', () => {
+    const handler = (() => {
+      console.log('Message received:')
+    }) satisfies QueueEventHandler
+
+    const result = queueEventHandler(handler)
+    expect(result).toBe(handler)
+  })
+
+  test('throws error if handler is not a function', () => {
+    expect(() => {
+      // @ts-expect-error Intentionally wrong type
+      queueEventHandler('foo')
     }).toThrowErrorMatchingInlineSnapshot(`[TypeError: \`handler\` must be a function]`)
   })
 })
