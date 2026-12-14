@@ -4,13 +4,11 @@ import type {BlueprintResource} from './resources.js'
 
 /**
  * Durable alias of FunctionsContext
- * @beta Using durables is considered experimental and may change in the future.
  */
 export type DurableContext = FunctionContext
 
 /**
- * Logger interface for durables.
- * @beta Using durables is considered experimental and may change in the future.
+ * Logger interface required for use in durable contexts.
  */
 export interface DurableLogger {
   debug(...params: unknown[]): void
@@ -20,28 +18,20 @@ export interface DurableLogger {
   log(...params: unknown[]): void
 }
 
-/**
- * @beta Using durables is considered experimental and may change in the future.
- */
 export interface DurableStepCallbackContext {
   logger: DurableLogger
 }
 
-/**
- * @beta Using durables is considered experimental and may change in the future.
- */
 export interface DurableStepContext extends DurableStepCallbackContext {
   step: DurableOperations
 }
 /**
  * Context parameter passed to a branch method of a `step.fanout` execution.
- * @beta Using durables is considered experimental and may change in the future.
  */
 export interface DurableFanoutBranchContext extends DurableStepContext {}
 
 /**
  * Context parameter passed to the top-level `durableEventHandler` method.
- * @beta Using durables is considered experimental and may change in the future.
  */
 export interface DurableTopLevelContext extends DurableStepContext {
   context: DurableContext
@@ -50,15 +40,13 @@ export interface DurableTopLevelContext extends DurableStepContext {
 
 /**
  * Context parameter passed to the `waitForCallback` submitter method.
- * @beta Using durables is considered experimental and may change in the future.
  */
 export interface DurableCallbackSubmitterContext extends DurableStepCallbackContext {
   callbackId: string
 }
 
 /**
- * Arguments passed to `step.run` & `step.waitForCondition` callbacks that execute a durable attempt.
- * @beta Using durables is considered experimental and may change in the future.
+ * Context parameter passed to `step.run` & `step.waitForCondition` callbacks that execute a durable attempt.
  */
 export interface DurableStepAttemptContext extends DurableStepCallbackContext {
   /** Current attempt number, starting at 1. */
@@ -66,15 +54,13 @@ export interface DurableStepAttemptContext extends DurableStepCallbackContext {
 }
 
 /**
- * Using number assumes seconds, string would be an explicit value that could be parsed, the duration obj an explicit value that requires no normalizing
- * @beta: Using durables is considered experimental and may change in the future.
+ * Using number assumes seconds, string would be an explicit value that could be parsed, the duration object an explicit value that requires no normalizing
  */
 export type DurableDurationInput = number | string | DurableDuration
 
 /**
  * The signature of the duration object passed to `wait`, `waitForCondition` and `waitForCallback` methods. It is also used when specifying the `retry.delay` of durable steps.
  * It can be specified in days, hours, minutes, or seconds.
- * @beta Using durables is considered experimental and may change in the future.
  */
 export type DurableDuration =
   | {days: number; hours?: number; minutes?: number; seconds?: number}
@@ -83,7 +69,7 @@ export type DurableDuration =
   | {seconds: number}
 
 /**
- * @beta: Using durables is considered experimental and may change in the future.
+ * For durable operations supporting retries, specifies retry semantics.
  */
 export interface DurableRetryStrategy {
   maxAttempts?: number
@@ -91,7 +77,7 @@ export interface DurableRetryStrategy {
 }
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * Controls `step.waitForCondition` polling attempts and delay.
  */
 export type DurableWaitForConditionDecision =
   | {
@@ -110,23 +96,20 @@ export type DurableWaitForConditionDecision =
     }
   | {shouldRetry: false}
 
-/**
- * @beta Using durables is considered experimental and may change in the future.
- */
 export type DurableStepHandler<TArgs extends unknown[], TReturn> = (...args: TArgs) => TReturn
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * Handler for `step.run` durable operations.
  */
 export type DurableStepRunHandler<T = unknown> = DurableStepHandler<[context: DurableStepAttemptContext], T | Promise<T>>
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * Handler for unnamed branches of `step.fanout` durable operations.
  */
 export type DurableStepFanoutHandler<T = unknown> = DurableStepHandler<[context: DurableFanoutBranchContext], T | Promise<T>>
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * Handler for named branches of `step.fanout` durable operations.
  */
 export type DurableStepFanoutNamedHandler<T = unknown> = {
   func: DurableStepHandler<[context: DurableFanoutBranchContext], T | Promise<T>>
@@ -134,17 +117,17 @@ export type DurableStepFanoutNamedHandler<T = unknown> = {
 }
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * Handler for submitter of `step.waitForCallback` durable operations.
  */
 export type DurableStepWaitForCallbackSubmitter = DurableStepHandler<[context: DurableCallbackSubmitterContext], Promise<void>>
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * Handler for poller of `step.waitForCondition` durable operations.
  */
 export type DurableWaitForConditionPoller<T = unknown> = DurableStepHandler<[state: T, context: DurableStepAttemptContext], Promise<T>>
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * Handler determining if/when `step.waitForCondition` durable operations should poll once more.
  */
 export type DurableWaitForConditionNext<T = unknown> = DurableStepHandler<
   [state: T, context: Pick<DurableStepAttemptContext, 'attempt'>],
@@ -152,24 +135,22 @@ export type DurableWaitForConditionNext<T = unknown> = DurableStepHandler<
 >
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * @hidden
  */
 export type BatchItemSucceededStatus = 'SUCCEEDED'
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
  * @hidden
  */
 export type BatchItemFailedStatus = 'FAILED'
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
  * @hidden
  */
 export type BatchItemStartedStatus = 'STARTED'
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * Individual item of a `step.fanout` batch result's status.
  */
 export type BatchItemStatus = BatchItemSucceededStatus | BatchItemFailedStatus | BatchItemStartedStatus
 
@@ -184,7 +165,6 @@ export type BatchItemStatus = BatchItemSucceededStatus | BatchItemFailedStatus |
  * - `CUSTOM_COMPLETION_FAILED`: a custom CompletionConfig.shouldComplete
  *   predicate signalled completion with a `FAILED` outcome before all items
  *   finished.
- * @beta Using durables is considered experimental and may change in the future.
  */
 export type CompletionReason =
   | 'ALL_COMPLETED'
@@ -195,7 +175,6 @@ export type CompletionReason =
 
 /**
  * The result of a `step.fanout` branch.
- * @beta Using durables is considered experimental and may change in the future.
  */
 export interface BatchItem<TResult> {
   /** The result value if the item succeeded */
@@ -209,7 +188,7 @@ export interface BatchItem<TResult> {
 }
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * The result of a `step.fanout` durable operation.
  */
 export interface BatchResult<TResult> {
   /**
@@ -264,7 +243,6 @@ export interface BatchResult<TResult> {
 
 /**
  * The interface defining the durable operations available to a durable function.
- * @beta Using durables is considered experimental and may change in the future.
  */
 export type DurableOperations = {
   /**
@@ -504,6 +482,6 @@ export type DurableOperations = {
 }
 
 /**
- * @beta Using durables is considered experimental and may change in the future.
+ * Top-level durable function handler.
  */
 export type DurableHandler = (envelope: DurableTopLevelContext) => unknown | Promise<unknown>
